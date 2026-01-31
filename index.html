@@ -1,0 +1,468 @@
+import React, { useState, useEffect } from 'react';
+import { Utensils, Award, Leaf, ChevronRight, Instagram, Mail, MapPin, Menu as MenuIcon, X, Wine, FileText, User } from 'lucide-react';
+
+// --- Components ---
+
+const Navbar = ({ activePage, setActivePage }) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  
+  const navItems = [
+    { id: 'home', label: 'Home' },
+    { id: 'menus', label: 'Menus' },
+    { id: 'services', label: 'Services' },
+    { id: 'about', label: 'About' },
+    { id: 'contact', label: 'Contact' }
+  ];
+
+  const handleNavClick = (id) => {
+    setActivePage(id);
+    setIsMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <nav className="fixed top-0 w-full z-50 bg-[#1e1c1b] text-[#e2d1c3] border-b border-[#c5a059]/30 px-6 py-4">
+      <div className="max-w-7xl mx-auto flex justify-between items-center">
+        {/* Logo */}
+        <div 
+          className="flex items-center gap-3 cursor-pointer group" 
+          onClick={() => handleNavClick('home')}
+        >
+          <div className="p-1 border border-[#c5a059] rounded-full group-hover:bg-[#c5a059]/10 transition-colors">
+            <svg className="w-6 h-6 text-[#c5a059]" viewBox="0 0 100 100" fill="none">
+              <path d="M30 20V50M35 20V45M25 20V45" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+              <path d="M70 20L70 80M60 20C60 20 80 20 80 40C80 50 70 50 70 50" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+              <path d="M50 65L53 71L60 72L55 77L56 84L50 81L44 84L45 77L40 72L47 71L50 65Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <span className="font-serif text-xl tracking-[0.3em] font-bold uppercase">NOSTOS</span>
+        </div>
+
+        {/* Desktop Nav */}
+        <div className="hidden md:flex gap-10">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => handleNavClick(item.id)}
+              className={`text-[10px] uppercase tracking-[0.2em] font-bold transition-all relative py-1
+                ${activePage === item.id ? 'text-[#c5a059]' : 'text-[#e2d1c3]/70 hover:text-[#e2d1c3]'}
+              `}
+            >
+              {item.label}
+              {activePage === item.id && (
+                <div className="absolute bottom-0 left-0 w-full h-px bg-[#c5a059]" />
+              )}
+            </button>
+          ))}
+        </div>
+
+        {/* Mobile Toggle */}
+        <button className="md:hidden text-[#c5a059]" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+          {isMobileMenuOpen ? <X size={24} /> : <MenuIcon size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 top-16 bg-[#1e1c1b] z-40 flex flex-col items-center justify-center gap-8 animate-in fade-in duration-300">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => handleNavClick(item.id)}
+              className="font-serif text-2xl uppercase tracking-widest text-[#e2d1c3]"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </nav>
+  );
+};
+
+const Hero = ({ onExplore }) => (
+  <section className="relative min-h-screen flex flex-col items-center justify-center bg-[#f4f1ee] overflow-hidden px-4">
+    {/* Background Watermark */}
+    <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+      <span className="font-serif text-[40rem] md:text-[60rem] text-black/[0.02] leading-none translate-y-10">N</span>
+    </div>
+
+    <div className="relative z-10 text-center max-w-4xl">
+      <div className="mb-10 flex justify-center">
+        <div className="p-8 border border-[#c5a059]/30 rounded-full bg-white/30 backdrop-blur-sm">
+          <svg className="w-12 h-12 text-[#c5a059]" viewBox="0 0 100 100" fill="none">
+            <path d="M30 20V50M35 20V45M25 20V45" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+            <path d="M70 20L70 80M60 20C60 20 80 20 80 40C80 50 70 50 70 50" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+            <path d="M50 65L53 71L60 72L55 77L56 84L50 81L44 84L45 77L40 72L47 71L50 65Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+      
+      <h1 className="font-serif text-5xl md:text-8xl tracking-[0.4em] mb-8 text-[#1e1c1b] animate-in slide-in-from-bottom duration-1000">
+        NOSTOS
+      </h1>
+      
+      <div className="flex justify-center items-center gap-6 mb-12">
+        <div className="h-px w-12 bg-[#c5a059]" />
+        <span className="text-[10px] md:text-xs uppercase tracking-[0.5em] text-[#c5a059] font-bold">
+          The Private Dining Ritual
+        </span>
+        <div className="h-px w-12 bg-[#c5a059]" />
+      </div>
+
+      <p className="text-lg md:text-2xl text-gray-700 italic leading-relaxed font-light mb-12 px-4 max-w-2xl mx-auto">
+        "Bringing the ritual of flavor back to the privacy of your own space."
+      </p>
+
+      <button 
+        onClick={onExplore}
+        className="group flex items-center gap-3 mx-auto text-[10px] tracking-[0.4em] uppercase font-bold text-[#1e1c1b] border-b border-[#c5a059] pb-2 hover:text-[#c5a059] transition-all"
+      >
+        Discover Menus <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+      </button>
+    </div>
+  </section>
+);
+
+const Menus = () => (
+  <section className="bg-[#f4f1ee] py-24 px-4 min-h-screen">
+    <div className="max-w-7xl mx-auto">
+      <div className="text-center mb-20">
+        <h2 className="font-serif text-4xl tracking-[0.3em] uppercase text-[#1e1c1b]">Curated Experiences</h2>
+        <div className="h-px w-16 bg-[#c5a059] mx-auto mt-6 mb-4" />
+        <p className="text-gray-500 text-[10px] tracking-[0.4em] uppercase font-bold">The Art of the Menu</p>
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
+        {/* Menu 1 */}
+        <div className="bg-[#fcfaf8] p-12 md:p-16 shadow-sm border border-[#c5a059]/10 relative">
+          <h3 className="font-serif text-3xl text-[#c5a059] tracking-widest mb-2 uppercase text-center">A Night in Tuscany</h3>
+          <p className="text-[10px] text-center tracking-[0.4em] opacity-40 mb-16 uppercase italic font-bold">Italian Heritage</p>
+          
+          <div className="space-y-16 text-center">
+            <div className="group">
+              <h4 className="text-[10px] font-bold tracking-[0.5em] uppercase mb-4 opacity-30 group-hover:opacity-100 transition-opacity">Primi</h4>
+              <p className="text-base text-gray-800 leading-relaxed font-light">
+                Fresh Buffalo Mozzarella, Confit Cherry Tomatoes, <br className="hidden md:block" /> 
+                Basil Infused Oil & Spicy Calabrian 'Nduja
+              </p>
+            </div>
+            <div className="group">
+              <h4 className="text-[10px] font-bold tracking-[0.5em] uppercase mb-4 opacity-30 group-hover:opacity-100 transition-opacity">Secondi</h4>
+              <p className="text-base text-gray-800 leading-relaxed font-light">
+                Hand-cut Pappardelle with Slow-braised Beef Cheeks, <br className="hidden md:block" /> 
+                Fresh Cherry Tomatoes & Aromatic Truffle Oil
+              </p>
+            </div>
+            <div className="group">
+              <h4 className="text-[10px] font-bold tracking-[0.5em] uppercase mb-4 opacity-30 group-hover:opacity-100 transition-opacity">Dolci</h4>
+              <p className="text-base text-gray-800 leading-relaxed font-light">
+                Traditional Artisanal Tiramisu <br className="hidden md:block" /> 
+                Espresso Soaked Savoiardi & Velvety Mascarpone Cream
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Menu 2 */}
+        <div className="bg-[#fcfaf8] p-12 md:p-16 shadow-sm border border-[#c5a059]/10 relative">
+          <h3 className="font-serif text-3xl text-[#c5a059] tracking-widest mb-2 uppercase text-center">Nostos Signature</h3>
+          <p className="text-[10px] text-center tracking-[0.4em] opacity-40 mb-16 uppercase italic font-bold">Modern Greek Ritual</p>
+          
+          <div className="space-y-16 text-center">
+            <div className="group">
+              <h4 className="text-[10px] font-bold tracking-[0.5em] uppercase mb-4 opacity-30 group-hover:opacity-100 transition-opacity">Appetizer</h4>
+              <p className="text-base text-gray-800 leading-relaxed font-light">
+                Deconstructed Stuffed Tomato, Feta Mousse, <br className="hidden md:block" /> 
+                Tomato-Cucumber Essence & Cretan Barley Rusk
+              </p>
+            </div>
+            <div className="group">
+              <h4 className="text-[10px] font-bold tracking-[0.5em] uppercase mb-4 opacity-30 group-hover:opacity-100 transition-opacity">Main Course</h4>
+              <p className="text-base text-gray-800 leading-relaxed font-light">
+                Orzo Risotto with Fresh Daily Catch, <br className="hidden md:block" /> 
+                Fennel Broth, Vine-ripened Tomato & Aged Graviera Sauce
+              </p>
+            </div>
+            <div className="group">
+              <h4 className="text-[10px] font-bold tracking-[0.5em] uppercase mb-4 opacity-30 group-hover:opacity-100 transition-opacity">Dessert</h4>
+              <p className="text-base text-gray-800 leading-relaxed font-light">
+                Thessaloniki 'Bougatsa' Mille-feuille <br className="hidden md:block" /> 
+                Pâtissière Cream, Crispy Phyllo, Cinnamon & Dark Ganache
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const Services = () => (
+  <section className="bg-[#f4f1ee] py-24 px-4 min-h-screen">
+    <div className="max-w-7xl mx-auto">
+      <div className="text-center mb-20">
+        <h2 className="font-serif text-4xl tracking-[0.3em] uppercase text-[#1e1c1b]">Our Services</h2>
+        <div className="h-px w-16 bg-[#c5a059] mx-auto mt-6 mb-4" />
+        <p className="text-gray-500 text-[10px] tracking-[0.4em] uppercase font-bold">Tailored Culinary Solutions</p>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="bg-white p-12 border border-[#c5a059]/10 text-center flex flex-col items-center group hover:border-[#c5a059]/40 transition-all">
+          <Wine className="w-10 h-10 text-[#c5a059] mb-6 opacity-60 group-hover:opacity-100 transition-opacity" strokeWidth={1} />
+          <h3 className="font-serif text-xl tracking-widest uppercase mb-4">Wine Pairing</h3>
+          <p className="text-xs text-gray-500 leading-loose tracking-wider uppercase">
+            A curated selection of labels designed to harmonize with every note of your menu.
+          </p>
+        </div>
+        <div className="bg-white p-12 border border-[#c5a059]/10 text-center flex flex-col items-center group hover:border-[#c5a059]/40 transition-all">
+          <Utensils className="w-10 h-10 text-[#c5a059] mb-6 opacity-60 group-hover:opacity-100 transition-opacity" strokeWidth={1} />
+          <h3 className="font-serif text-xl tracking-widest uppercase mb-4">Private Dinner</h3>
+          <h4 className="text-[8px] tracking-[0.3em] text-[#c5a059] uppercase mb-4 font-bold">The Core Experience</h4>
+          <p className="text-xs text-gray-500 leading-loose tracking-wider uppercase">
+            Professional chef service in your residence, transforming your home into a high-end restaurant.
+          </p>
+        </div>
+        <div className="bg-white p-12 border border-[#c5a059]/10 text-center flex flex-col items-center group hover:border-[#c5a059]/40 transition-all">
+          <FileText className="w-10 h-10 text-[#c5a059] mb-6 opacity-60 group-hover:opacity-100 transition-opacity" strokeWidth={1} />
+          <h3 className="font-serif text-xl tracking-widest uppercase mb-4">Custom Menu</h3>
+          <p className="text-xs text-gray-500 leading-loose tracking-wider uppercase">
+            Bespoke menus crafted around your preferences, dietary needs, and event theme.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const About = () => (
+  <section className="bg-white py-24 px-4">
+    <div className="max-w-7xl mx-auto">
+      <div className="text-center mb-20">
+        <h2 className="font-serif text-4xl tracking-[0.3em] uppercase text-[#1e1c1b]">Our Philosophy</h2>
+        <div className="h-px w-16 bg-[#c5a059] mx-auto mt-6 mb-4" />
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-12">
+        <div className="flex flex-col items-center text-center p-8 bg-[#fcfaf8] border border-gray-50 hover:border-[#c5a059]/30 transition-all">
+          <Award className="w-8 h-8 text-[#c5a059] mb-6" strokeWidth={1} />
+          <h3 className="font-serif text-lg tracking-widest uppercase mb-4">Uncompromising Quality</h3>
+          <p className="text-xs text-gray-500 leading-loose tracking-wider uppercase">
+            Selection of the finest ingredients, cooked with precision and respect for the raw materials.
+          </p>
+        </div>
+        <div className="flex flex-col items-center text-center p-8 bg-[#fcfaf8] border border-gray-50 hover:border-[#c5a059]/30 transition-all">
+          <Utensils className="w-8 h-8 text-[#c5a059] mb-6" strokeWidth={1} />
+          <h3 className="font-serif text-lg tracking-widest uppercase mb-4">Private Sanctuary</h3>
+          <p className="text-xs text-gray-500 leading-loose tracking-wider uppercase">
+            Transforming your space into a high-specification gastronomic sanctuary.
+          </p>
+        </div>
+        <div className="flex flex-col items-center text-center p-8 bg-[#fcfaf8] border border-gray-50 hover:border-[#c5a059]/30 transition-all">
+          <Leaf className="w-8 h-8 text-[#c5a059] mb-6" strokeWidth={1} />
+          <h3 className="font-serif text-lg tracking-widest uppercase mb-4">Bespoke Rituals</h3>
+          <p className="text-xs text-gray-500 leading-loose tracking-wider uppercase">
+            Every dinner is a unique story, designed exclusively for your personal needs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const Contact = () => {
+  // Logic for guest limitation (max 7 total)
+  const [adults, setAdults] = useState(1);
+  const [children, setChildren] = useState(0);
+  const maxTotal = 7;
+
+  const handleAdultChange = (e) => {
+    const val = parseInt(e.target.value) || 1;
+    setAdults(val > maxTotal ? maxTotal : val);
+    if (val + children > maxTotal) {
+      setChildren(maxTotal - val);
+    }
+  };
+
+  const handleChildrenChange = (e) => {
+    const val = parseInt(e.target.value) || 0;
+    const remaining = maxTotal - adults;
+    setChildren(val > remaining ? remaining : val);
+  };
+
+  return (
+    <section className="bg-[#1e1c1b] py-24 px-4 text-[#e2d1c3]">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="font-serif text-3xl tracking-[0.4em] uppercase mb-4">Booking Inquiry</h2>
+          <p className="text-[10px] tracking-[0.5em] uppercase opacity-50">Private Events & In-Home Dining</p>
+          <p className="text-[9px] tracking-[0.2em] uppercase mt-2 text-[#c5a059] font-bold">Maximum capacity: 7 guests total</p>
+        </div>
+
+        <form className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+          <div className="flex flex-col space-y-2">
+            <label className="text-[9px] uppercase tracking-widest opacity-40">Full Name</label>
+            <input className="bg-transparent border-b border-[#c5a059]/30 py-3 outline-none focus:border-[#c5a059] transition-all" />
+          </div>
+          <div className="flex flex-col space-y-2">
+            <label className="text-[9px] uppercase tracking-widest opacity-40">Email Address</label>
+            <input className="bg-transparent border-b border-[#c5a059]/30 py-3 outline-none focus:border-[#c5a059] transition-all" />
+          </div>
+          
+          <div className="flex flex-col space-y-2">
+            <label className="text-[9px] uppercase tracking-widest opacity-40">Number of Adults (Max 7)</label>
+            <input 
+              type="number" 
+              min="1" 
+              max={maxTotal}
+              value={adults}
+              onChange={handleAdultChange}
+              className="bg-transparent border-b border-[#c5a059]/30 py-3 outline-none focus:border-[#c5a059] transition-all" 
+            />
+          </div>
+          <div className="flex flex-col space-y-2">
+            <label className="text-[9px] uppercase tracking-widest opacity-40">Number of Children (Max {maxTotal - adults})</label>
+            <input 
+              type="number" 
+              min="0" 
+              max={maxTotal - adults}
+              value={children}
+              onChange={handleChildrenChange}
+              className="bg-transparent border-b border-[#c5a059]/30 py-3 outline-none focus:border-[#c5a059] transition-all" 
+            />
+          </div>
+
+          <div className="flex flex-col space-y-2">
+            <label className="text-[9px] uppercase tracking-widest opacity-40">Location in Halkidiki (Village/Area)</label>
+            <input placeholder="e.g. Afytos, Pefkohori..." className="bg-transparent border-b border-[#c5a059]/30 py-3 outline-none focus:border-[#c5a059] transition-all placeholder:text-[#e2d1c3]/20" />
+          </div>
+          
+          <div className="flex flex-col space-y-2">
+            <label className="text-[9px] uppercase tracking-widest opacity-40">Select Your Menu</label>
+            <select className="bg-transparent border-b border-[#c5a059]/30 py-3 outline-none focus:border-[#c5a059] transition-all appearance-none cursor-pointer">
+              <option className="bg-[#1e1c1b]" value="nostos">Nostos Signature Menu</option>
+              <option className="bg-[#1e1c1b]" value="tuscany">A Night in Tuscany</option>
+              <option className="bg-[#1e1c1b]" value="custom">Custom Menu (extra charge based on request)</option>
+            </select>
+          </div>
+
+          <div className="flex flex-col space-y-2">
+            <label className="text-[9px] uppercase tracking-widest opacity-40">Wine Pairing Service</label>
+            <select className="bg-transparent border-b border-[#c5a059]/30 py-3 outline-none focus:border-[#c5a059] transition-all appearance-none cursor-pointer">
+              <option className="bg-[#1e1c1b]" value="no">Not required</option>
+              <option className="bg-[#1e1c1b]" value="yes">Yes, include wine pairing</option>
+            </select>
+          </div>
+
+          <div className="flex flex-col space-y-2">
+            <label className="text-[9px] uppercase tracking-widest opacity-40">Dietary Restrictions & Allergies</label>
+            <input placeholder="Vegan, Gluten-free, Nut allergies..." className="bg-transparent border-b border-[#c5a059]/30 py-3 outline-none focus:border-[#c5a059] transition-all placeholder:text-[#e2d1c3]/20" />
+          </div>
+
+          <div className="md:col-span-2 flex flex-col space-y-2">
+            <label className="text-[9px] uppercase tracking-widest opacity-40">Your Event Vision & Special Requests</label>
+            <textarea rows="4" className="bg-transparent border-b border-[#c5a059]/30 py-3 outline-none focus:border-[#c5a059] transition-all resize-none"></textarea>
+          </div>
+
+          <div className="md:col-span-2 mt-8">
+            <div className="mb-4 text-center">
+              <span className="text-[10px] tracking-widest uppercase opacity-60">Total Guests: </span>
+              <span className="text-[10px] tracking-widest uppercase font-bold text-[#c5a059]">{adults + children} / 7</span>
+            </div>
+            <button className="w-full bg-[#c5a059] text-[#1e1c1b] py-5 text-xs font-bold uppercase tracking-[0.5em] hover:bg-white transition-all">
+              Submit Inquiry
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+};
+
+const Footer = () => (
+  <footer className="bg-[#1e1c1b] text-[#e2d1c3] py-20 border-t border-[#c5a059]/10">
+    <div className="max-w-7xl mx-auto px-6 flex flex-col items-center">
+      <div className="mb-8">
+        <svg className="w-10 h-10 text-[#c5a059]" viewBox="0 0 100 100" fill="none">
+          <path d="M30 20V50M35 20V45M25 20V45" stroke="currentColor" strokeWidth={4} strokeLinecap="round"/>
+          <path d="M70 20L70 80M60 20C60 20 80 20 80 40C80 50 70 50 70 50" stroke="currentColor" strokeWidth={4} strokeLinecap="round"/>
+          <path d="M50 65L53 71L60 72L55 77L56 84L50 81L44 84L45 77L40 72L47 71L50 65Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <span className="font-serif text-2xl tracking-[0.6em] font-bold mb-10">NOSTOS</span>
+      
+      <div className="flex gap-12 mb-12">
+        <a href="#" className="opacity-40 hover:opacity-100 transition-opacity"><Instagram size={20} /></a>
+        <a href="#" className="opacity-40 hover:opacity-100 transition-opacity"><Mail size={20} /></a>
+        <a href="#" className="opacity-40 hover:opacity-100 transition-opacity"><MapPin size={20} /></a>
+      </div>
+      
+      <div className="flex flex-wrap justify-center gap-x-12 gap-y-4 opacity-30 text-[9px] uppercase tracking-[0.4em]">
+        <span>Privacy Policy</span>
+        <span>© 2026 NOSTOS</span>
+        <span>Terms of Experience</span>
+      </div>
+    </div>
+  </footer>
+);
+
+// --- Main App ---
+
+const App = () => {
+  const [activePage, setActivePage] = useState('home');
+
+  // Page switcher logic
+  const renderPage = () => {
+    switch(activePage) {
+      case 'home':
+        return <Hero onExplore={() => setActivePage('menus')} />;
+      case 'menus':
+        return <Menus />;
+      case 'services':
+        return <Services />;
+      case 'about':
+        return <About />;
+      case 'contact':
+        return <Contact />;
+      default:
+        return <Hero />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f4f1ee] selection:bg-[#c5a059]/30">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+        
+        .font-serif { font-family: 'Cinzel', serif; }
+        .font-sans { font-family: 'Lato', sans-serif; }
+        
+        body {
+          font-family: 'Lato', sans-serif;
+          margin: 0;
+          color: #1e1c1b;
+        }
+
+        /* Smooth scroll transitions between pages */
+        .animate-in {
+          animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+      
+      <Navbar activePage={activePage} setActivePage={setActivePage} />
+      
+      <main className="pt-16">
+        {renderPage()}
+      </main>
+
+      {activePage !== 'contact' && <Footer />}
+    </div>
+  );
+};
+
+export default App;
