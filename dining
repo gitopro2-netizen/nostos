@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nostos | Private Dining Ritual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        .font-serif { font-family: 'Cinzel', serif; }
+        .font-sans { font-family: 'Lato', sans-serif; }
+        body { background-color: #f4f1ee; color: #1e1c1b; scroll-behavior: smooth; }
+        
+        .nav-active { color: #c5a059; position: relative; }
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #c5a059;
+        }
+
+        .watermark-n {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 50rem;
+            color: rgba(0,0,0,0.02);
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @media (max-width: 768px) {
+            .watermark-n { font-size: 20rem; }
+        }
+
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-[#1e1c1b] text-[#e2d1c3] border-b border-[#c5a059]/30 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+                <div class="p-1 border border-[#c5a059] rounded-full">
+                    <svg class="w-6 h-6 text-[#c5a059]" viewBox="0 0 100 100" fill="none">
+                        <path d="M30 20V50M35 20V45M25 20V45" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M70 20L70 80M60 20C60 20 80 20 80 40C80 50 70 50 70 50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50 65L53 71L60 72L55 77L56 84L50 81L44 84L45 77L40 72L47 71L50 65Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="font-serif text-xl tracking-[0.3em] font-bold uppercase">NOSTOS</span>
+            </div>
+            
+            <div class="hidden md:flex gap-10">
+                <button onclick="showPage('home')" class="nav-link text-[10px] uppercase tracking-[0.2em] font-bold hover:text-[#c5a059] transition-colors" id="nav-home">Home</button>
+                <button onclick="showPage('menus')" class="nav-link text-[10px] uppercase tracking-[0.2em] font-bold hover:text-[#c5a059] transition-colors" id="nav-menus">Menus</button>
+                <button onclick="showPage('services')" class="nav-link text-[10px] uppercase tracking-[0.2em] font-bold hover:text-[#c5a059] transition-colors" id="nav-services">Services</button>
+                <button onclick="showPage('contact')" class="nav-link text-[10px] uppercase tracking-[0.2em] font-bold hover:text-[#c5a059] transition-colors" id="nav-contact">Contact</button>
+            </div>
+
+            <button class="md:hidden text-[#c5a059]" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#1e1c1b] z-[60] flex flex-col items-center justify-center gap-8 hidden">
+        <button class="absolute top-6 right-6 text-[#c5a059] text-2xl" onclick="toggleMobileMenu()">✕</button>
+        <button onclick="showPage('home'); toggleMobileMenu()" class="font-serif text-2xl text-[#e2d1c3]">HOME</button>
+        <button onclick="showPage('menus'); toggleMobileMenu()" class="font-serif text-2xl text-[#e2d1c3]">MENUS</button>
+        <button onclick="showPage('services'); toggleMobileMenu()" class="font-serif text-2xl text-[#e2d1c3]">SERVICES</button>
+        <button onclick="showPage('contact'); toggleMobileMenu()" class="font-serif text-2xl text-[#e2d1c3]">CONTACT</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+        
+        <!-- Home Section -->
+        <section id="page-home" class="page min-h-[90vh] flex flex-col items-center justify-center relative px-4">
+            <div class="watermark-n font-serif">N</div>
+            <div class="relative z-10 text-center fade-in">
+                <div class="mb-10 flex justify-center">
+                    <div class="p-8 border border-[#c5a059]/30 rounded-full bg-white/30 backdrop-blur-sm">
+                        <svg class="w-12 h-12 text-[#c5a059]" viewBox="0 0 100 100" fill="none">
+                            <path d="M30 20V50M35 20V45M25 20V45" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M70 20L70 80M60 20C60 20 80 20 80 40C80 50 70 50 70 50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M50 65L53 71L60 72L55 77L56 84L50 81L44 84L45 77L40 72L47 71L50 65Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="font-serif text-5xl md:text-8xl tracking-[0.4em] mb-8">NOSTOS</h1>
+                <div class="flex justify-center items-center gap-6 mb-12">
+                    <div class="h-px w-12 bg-[#c5a059]"></div>
+                    <span class="text-[10px] uppercase tracking-[0.5em] text-[#c5a059] font-bold">The Private Dining Ritual</span>
+                    <div class="h-px w-12 bg-[#c5a059]"></div>
+                </div>
+                <p class="text-xl md:text-2xl italic font-light max-w-2xl mx-auto mb-12">
+                    "Bringing the ritual of flavor back to the privacy of your own space."
+                </p>
+                <button onclick="showPage('menus')" class="uppercase tracking-[0.4em] text-[10px] font-bold border-b border-[#c5a059] pb-2 hover:text-[#c5a059] transition-all">
+                    Discover Menus →
+                </button>
+            </div>
+        </section>
+
+        <!-- Menus Section -->
+        <section id="page-menus" class="page hidden py-24 px-4 fade-in">
+            <div class="max-w-7xl mx-auto text-center mb-16">
+                <h2 class="font-serif text-4xl tracking-widest uppercase">Curated Experiences</h2>
+                <div class="h-px w-16 bg-[#c5a059] mx-auto mt-6 mb-4"></div>
+                <p class="text-gray-500 text-[10px] tracking-[0.4em] uppercase font-bold">The Art of the Menu</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Menu 1 -->
+                <div class="bg-white p-12 border border-[#c5a059]/10 shadow-sm text-center">
+                    <h3 class="font-serif text-2xl text-[#c5a059] tracking-widest mb-12 uppercase">A Night in Tuscany</h3>
+                    <div class="space-y-12">
+                        <div><h4 class="text-[10px] font-bold tracking-[0.5em] opacity-30 uppercase mb-2">Primi</h4><p>Fresh Buffalo Mozzarella, Confit Cherry Tomatoes & Spicy 'Nduja</p></div>
+                        <div><h4 class="text-[10px] font-bold tracking-[0.5em] opacity-30 uppercase mb-2">Secondi</h4><p>Hand-cut Pappardelle with Slow-braised Beef Cheeks & Truffle Oil</p></div>
+                        <div><h4 class="text-[10px] font-bold tracking-[0.5em] opacity-30 uppercase mb-2">Dolci</h4><p>Traditional Artisanal Tiramisu with Mascarpone Cream</p></div>
+                    </div>
+                </div>
+                <!-- Menu 2 -->
+                <div class="bg-white p-12 border border-[#c5a059]/10 shadow-sm text-center">
+                    <h3 class="font-serif text-2xl text-[#c5a059] tracking-widest mb-12 uppercase">Nostos Signature</h3>
+                    <div class="space-y-12">
+                        <div><h4 class="text-[10px] font-bold tracking-[0.5em] opacity-30 uppercase mb-2">Appetizer</h4><p>Deconstructed Stuffed Tomato, Feta Mousse & Barley Rusk</p></div>
+                        <div><h4 class="text-[10px] font-bold tracking-[0.5em] opacity-30 uppercase mb-2">Main</h4><p>Orzo Risotto with Fresh Catch of the Day & Aged Graviera</p></div>
+                        <div><h4 class="text-[10px] font-bold tracking-[0.5em] opacity-30 uppercase mb-2">Dessert</h4><p>Thessaloniki 'Bougatsa' Mille-feuille with Pâtissière Cream</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="page-services" class="page hidden py-24 px-4 fade-in">
+            <div class="max-w-7xl mx-auto text-center mb-16">
+                <h2 class="font-serif text-4xl tracking-widest uppercase">Our Services</h2>
+                <div class="h-px w-16 bg-[#c5a059] mx-auto mt-6"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white p-12 text-center border border-[#c5a059]/10">
+                    <div class="text-[#c5a059] text-3xl mb-6">🍷</div>
+                    <h3 class="font-serif text-xl uppercase mb-4 tracking-widest">Wine Pairing</h3>
+                    <p class="text-xs text-gray-500 uppercase leading-loose">Curated labels to harmonize with your menu.</p>
+                </div>
+                <div class="bg-white p-12 text-center border border-[#c5a059]/10">
+                    <div class="text-[#c5a059] text-3xl mb-6">🍽️</div>
+                    <h3 class="font-serif text-xl uppercase mb-4 tracking-widest">Private Dinner</h3>
+                    <p class="text-xs text-gray-500 uppercase leading-loose">Professional chef service in your residence.</p>
+                </div>
+                <div class="bg-white p-12 text-center border border-[#c5a059]/10">
+                    <div class="text-[#c5a059] text-3xl mb-6">📜</div>
+                    <h3 class="font-serif text-xl uppercase mb-4 tracking-widest">Custom Menu</h3>
+                    <p class="text-xs text-gray-500 uppercase leading-loose">Bespoke menus crafted for your needs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="page-contact" class="page hidden py-24 px-4 fade-in bg-[#1e1c1b] text-[#e2d1c3]">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="font-serif text-3xl tracking-[0.4em] uppercase mb-12">Booking Inquiry</h2>
+                <form class="space-y-10 text-left">
+                    <div class="flex flex-col border-b border-[#c5a059]/30">
+                        <label class="text-[9px] uppercase tracking-widest opacity-40">Full Name</label>
+                        <input type="text" class="bg-transparent py-3 outline-none focus:border-[#c5a059]">
+                    </div>
+                    <div class="flex flex-col border-b border-[#c5a059]/30">
+                        <label class="text-[9px] uppercase tracking-widest opacity-40">Email Address</label>
+                        <input type="email" class="bg-transparent py-3 outline-none focus:border-[#c5a059]">
+                    </div>
+                    <div class="flex flex-col border-b border-[#c5a059]/30">
+                        <label class="text-[9px] uppercase tracking-widest opacity-40">Message / Event Details</label>
+                        <textarea rows="4" class="bg-transparent py-3 outline-none resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-[#c5a059] text-[#1e1c1b] py-5 font-bold uppercase tracking-[0.5em] hover:bg-white transition-all">
+                        Submit Inquiry
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-20 border-t border-[#c5a059]/10 text-center">
+        <div class="font-serif text-xl tracking-[0.6em] mb-6">NOSTOS</div>
+        <p class="text-[9px] uppercase tracking-widest opacity-30">© 2026 Nostos | Private Dining</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            // Show selected page
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            
+            // Update Nav links
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('nav-active'));
+            const activeLink = document.getElementById('nav-' + pageId);
+            if(activeLink) activeLink.classList.add('nav-active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Initialize
+        showPage('home');
+    </script>
+</body>
+</html>
